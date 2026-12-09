@@ -22,8 +22,12 @@ SPRITE_WIDTH = 184
 GROUND_LEVEL = RUNWAY_TOP - SPRITE_SIZE // 2
 ASSET_DIR = Path(__file__).resolve().parent / "assets"
 OUTPUT_DIR = Path(__file__).resolve().parent
+SKY_COLOR = (155, 215, 250)
+CLOUD_COLOR = (255, 255, 255)
+GRASS_COLOR = (139, 195, 108)
+SUN_COLOR = (255, 210, 60)
 GOLD = (239, 189, 49)
-INK = (105, 76, 25)
+INK = (0, 0, 0)
 
 
 @dataclass
@@ -152,22 +156,23 @@ def draw_sparkle(surface, x, y, size, color):
 
 def draw_cloud(surface, x, y):
     for dx, dy, radius in ((0, 12, 26), (32, 0, 34), (68, 13, 27)):
-        pygame.draw.circle(surface, (255, 254, 239), (x+dx, y+dy), radius)
-    pygame.draw.rect(surface, (255, 254, 239), (x, y+10, 68, 28))
+        pygame.draw.circle(surface, CLOUD_COLOR, (x+dx, y+dy), radius)
+    pygame.draw.rect(surface, CLOUD_COLOR, (x, y+10, 68, 28))
 
 
 def draw_tree(surface, x, ground):
     pygame.draw.rect(surface, (148, 110, 51), (x-6, ground-24, 12, 24))
     for half_width, base, top, color in [
-        (35, ground-18, ground-85, (204, 164, 56)),
-        (28, ground-40, ground-105, (232, 192, 76)),
-        (21, ground-64, ground-120, (250, 216, 112)),
+        (35, ground-18, ground-85, (38, 112, 65)),
+        (28, ground-40, ground-105, (53, 144, 77)),
+        (21, ground-64, ground-120, (80, 172, 96)),
     ]:
         pygame.draw.polygon(surface, color, [(x-half_width, base),
                                             (x+half_width, base), (x, top)])
-    for dx, dy, color in [(-8, -80, GOLD), (12, -66, (255, 222, 133)),
-                           (-17, -45, GOLD), (18, -33, (255, 222, 133))]:
-        pygame.draw.circle(surface, color, (x+dx, ground+dy), 4)
+    for dx, dy, color in [(-8, -80, (222, 80, 86)), (12, -66, (81, 156, 213)),
+                           (-17, -45, (235, 124, 165)), (18, -33, (255, 245, 180))]:
+        pygame.draw.circle(surface, color, (x+dx, ground+dy), 5)
+        pygame.draw.circle(surface, (255, 255, 255), (x+dx-1, ground+dy-2), 1)
     draw_sparkle(surface, x, ground-120, 9, (247, 211, 112))
 
 
@@ -193,18 +198,23 @@ def next_instruction(plane):
 
 def draw_scene(surface, plane, sprite, fonts, paused=False):
     title_font, font, small = fonts
-    surface.fill((255, 247, 210))
-    pygame.draw.circle(surface, (255, 230, 157), (965, 183), 48)
+    surface.fill(SKY_COLOR)
+    for angle in range(0, 360, 30):
+        direction = math.radians(angle)
+        start = (965 + 58 * math.cos(direction), 183 + 58 * math.sin(direction))
+        end = (965 + 72 * math.cos(direction), 183 + 72 * math.sin(direction))
+        pygame.draw.line(surface, SUN_COLOR, start, end, 4)
+    pygame.draw.circle(surface, SUN_COLOR, (965, 183), 48)
     for x, y in ((100, 175), (370, 300), (815, 280)):
         draw_cloud(surface, x, y)
     for x, y, size in ((230, 150, 9), (730, 185, 8), (710, 365, 12), (70, 350, 8)):
         draw_sparkle(surface, x, y, size, (255, 253, 224))
-    pygame.draw.rect(surface, (232, 218, 157), (0, GRASS_TOP, WIDTH, HEIGHT-GRASS_TOP))
+    pygame.draw.rect(surface, GRASS_COLOR, (0, GRASS_TOP, WIDTH, HEIGHT-GRASS_TOP))
     # Modulo keeps the scenery loop bounded even after a long flight.
     offset = int(plane.x) % TREE_SPACING
     for x in range(-TREE_SPACING-offset, WIDTH+TREE_SPACING, TREE_SPACING):
         draw_tree(surface, x, GRASS_TOP+12)
-    pygame.draw.rect(surface, (155, 133, 87), (0, RUNWAY_TOP, WIDTH, 65))
+    pygame.draw.rect(surface, (0, 0, 0), (0, RUNWAY_TOP, WIDTH, 65))
     pygame.draw.line(surface, (255, 240, 163), (0, RUNWAY_TOP), (WIDTH, RUNWAY_TOP), 3)
     for x in range(-offset, WIDTH+TREE_SPACING, TREE_SPACING):
         pygame.draw.rect(surface, (255, 234, 185), (x, RUNWAY_TOP+30, 76, 5))

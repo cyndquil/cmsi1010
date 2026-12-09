@@ -1,7 +1,7 @@
 # Pset 4: Cynthia and Chelsea Airlines
 
 I customized the plane lander with a yellow airplane and an emoji face on its nose.
-The game is called Cynthia and Chelsea Airlines and has a sunny yellow theme.
+The game is called Cynthia and Chelsea Airlines and has yellow styling, a blue sky, white clouds, and a bright sun.
 The character can land, brake, stop, accelerate, and take off again.
 
 ## Enhancements
@@ -12,7 +12,7 @@ The character can land, brake, stop, accelerate, and take off again.
 - Added a score: +100 per landing and -50 per crash.
 - Added instructions that change with the current flight state.
 - Smoothed the character's rotation.
-- Restyled the clouds and ornamented trees with yellow and gold colors and sparkles.
+- Added white clouds, a bright sun with rays, and green trees with colorful ornaments.
 - Added pause, retry, and screenshot controls.
 
 ## Run
