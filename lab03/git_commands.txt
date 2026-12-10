@@ -1,0 +1,4 @@
+Git practice notes
+git status --short: see changed files
+git diff: inspect unstaged edits
+git log --oneline: review commits

@@ -1,9 +1,12 @@
 # Lab 3: Sharing is Caring
 
-In this lab, we did not create any new files.
-Instead, we learned about, and practiced using,
-*Git* and *GitHub*.
+I practiced using Git and GitHub to manage my course files.
 
-For practice, I added a Canada folder and flag image to Lab 02,
-renamed and deleted a practice file, and displayed the folder structure
-using tree. I committed and pushed my changes to GitHub.
+## Completed Challenge Exercises
+
+1. Created a useful Git command reference file.
+2. Modified its contents, then renamed the draft to git_commands.txt.
+3. Reviewed changes with git status and git diff, and reviewed earlier commits with git log.
+
+These are exercises from the lab's open-ended Git practice challenge.
+The new edits are ready for a later add, commit, and push cycle.
