@@ -5,6 +5,7 @@ Down lowers the nose, Enter brakes, Right starts accelerating, and Up at
 full speed takes off. R resets the flight; Escape closes the window.
 """
 from dataclasses import dataclass
+from functools import lru_cache
 import math
 from pathlib import Path
 
@@ -104,12 +105,13 @@ class Plane:
                 self.target_rotation = 0
 
     def draw(self, surface, sprite):
+        if self.state == "crashed":
+            # Tint every visible part red while preserving the sprite's alpha.
+            sprite = sprite.copy()
+            sprite.fill((255, 0, 0), special_flags=pygame.BLEND_RGB_MULT)
         # Pygame rotations use degrees, whereas our state uses radians.
         rotated = pygame.transform.rotozoom(sprite, math.degrees(self.rotation), 1)
         surface.blit(rotated, rotated.get_rect(center=(WIDTH // 2, round(self.y))))
-        if self.state == "crashed":
-            pygame.draw.circle(surface, (206, 91, 47),
-                               (WIDTH // 2, round(self.y)), 52, 4)
 
 
 def load_sprite():
@@ -196,6 +198,32 @@ def next_instruction(plane):
     }[plane.state]
 
 
+@lru_cache(maxsize=1)
+def crash_font():
+    """Prefer a cursive system font, with an italic fallback on other systems."""
+    path = pygame.font.match_font(
+        ["snellroundhand", "brushscript", "applechancery", "chancery", "cursive"]
+    )
+    if path:
+        return pygame.font.Font(path, 160)
+    return pygame.font.SysFont("serif", 160, italic=True)
+
+
+def draw_crash_message(surface):
+    font = crash_font()
+    message = font.render("diva down", True, (255, 20, 147))
+    shadow = font.render("diva down", True, (255, 255, 255))
+    # Use most of the window width while keeping the cursive proportions.
+    width = int(WIDTH * 0.80)
+    height = round(message.get_height() * width / message.get_width())
+    message = pygame.transform.smoothscale(message, (width, height))
+    shadow = pygame.transform.smoothscale(shadow, (width, height))
+    rect = message.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 25))
+    for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2)):
+        surface.blit(shadow, rect.move(dx, dy))
+    surface.blit(message, rect)
+
+
 def draw_scene(surface, plane, sprite, fonts, paused=False):
     title_font, font, small = fonts
     surface.fill(SKY_COLOR)
@@ -235,6 +263,8 @@ def draw_scene(surface, plane, sprite, fonts, paused=False):
     surface.blit(font.render(message, True, INK), (24, 699))
     controls = "A/D: flight speed   Space: pause   R: retry   P: save picture   Esc: quit"
     surface.blit(small.render(controls, True, INK), (24, 731))
+    if plane.state == "crashed":
+        draw_crash_message(surface)
 
 
 def main():
@@ -276,6 +306,7 @@ def main():
             pygame.image.save(screen, str(filename))
             print(f"Saved {filename}")
         pygame.display.flip()
+    crash_font.cache_clear()
     pygame.quit()
 
 

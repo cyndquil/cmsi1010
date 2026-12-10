@@ -14,6 +14,7 @@ The character can land, brake, stop, accelerate, and take off again.
 - Smoothed the character's rotation.
 - Added white clouds, a bright sun with rays, and green trees with colorful ornaments.
 - Added pause, retry, and screenshot controls.
+- A crash turns the whole plane red and displays "diva down" in hot-pink cursive. hehe
 
 ## Run
 
