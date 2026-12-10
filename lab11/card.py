@@ -10,7 +10,7 @@ class Card:
     def __post_init__(self):
         if self.suit not in ("S", "H", "D", "C"):
             raise ValueError("suit must be one of 'S', 'H', 'D', 'C'")
-        if self.rank not in range(1, 14):
+        if type(self.rank) is not int or self.rank not in range(1, 14):
             raise ValueError("rank must be an integer between 1 and 13")
 
     def __str__(self):
@@ -36,23 +36,21 @@ def deal_one_five_card_hand():
 
 
 def deal(number_of_hands, cards_per_hand):
-    # Return a list of sets, each containing the cards for one hand.
-    # You must validate the input parameters according to the test
-    # cases that you will find in cards_test.py. Make sure to remove
-    # this comment and the pass statement below before submitting.
-    pass
+    """Deal round-robin into separate hands without reusing cards."""
+    if type(number_of_hands) is not int or type(cards_per_hand) is not int:
+        raise TypeError("Hand count and cards per hand must be integers")
+    if number_of_hands <= 0 or cards_per_hand <= 0:
+        raise ValueError("Hand count and cards per hand must be positive")
+    if number_of_hands * cards_per_hand > 52:
+        raise ValueError("There are only 52 cards in a deck")
+    deck = shuffled_deck()
+    hands = [set() for _ in range(number_of_hands)]
+    for round_number in range(cards_per_hand):
+        for player in range(number_of_hands):
+            hands[player].add(deck[round_number * number_of_hands + player])
+    return hands
 
 
-def poker_classification(hand):
-    # Returns a string describing the poker hand. First, validate the input
-    # to make sure it is a set of 5 cards, and raise the appropriate error
-    # (TypeError or ValueError) if necessary.
-    #
-    # Then return one of the following strings:
-    # "High Card", "One Pair", "Two Pair", "Three of a Kind",
-    # "Straight", "Flush", "Full House", "Four of a Kind",
-    # "Straight Flush", "Royal Flush"
-    #
-    # Make sure to remove this comment and the pass statement below
-    # before submitting.
-    pass
+def deal_two_five_card_hands():
+    """Return two five-card hands drawn from the same shuffled deck."""
+    return deal(2, 5)

@@ -70,3 +70,38 @@ def test_deal_one_five_card_hand():
     assert isinstance(hand, set)
     assert len(hand) == 5
     assert all(isinstance(card, Card) for card in hand)
+
+
+def test_two_five_card_hands():
+    from card import deal_two_five_card_hands
+    first, second = deal_two_five_card_hands()
+    assert len(first) == len(second) == 5
+    assert first.isdisjoint(second)
+
+
+def test_deal_valid_and_full_deck():
+    from card import deal
+    hands = deal(4, 13)
+    assert all(len(hand) == 13 for hand in hands)
+    assert len(set().union(*hands)) == 52
+
+
+@pytest.mark.parametrize("hands,cards", [("2", 5), (2, 5.0), (True, 5)])
+def test_deal_rejects_wrong_types(hands, cards):
+    from card import deal
+    with pytest.raises(TypeError):
+        deal(hands, cards)
+
+
+@pytest.mark.parametrize("hands,cards", [(0, 5), (2, -1), (11, 5)])
+def test_deal_rejects_invalid_sizes(hands, cards):
+    from card import deal
+    with pytest.raises(ValueError):
+        deal(hands, cards)
+
+
+def test_deal_round_robin(monkeypatch):
+    import card
+    deck = card.standard_deck()
+    monkeypatch.setattr(card, "shuffled_deck", lambda: deck)
+    assert card.deal(2, 3) == [set(deck[0:6:2]), set(deck[1:6:2])]
