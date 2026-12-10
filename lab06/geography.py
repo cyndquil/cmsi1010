@@ -36,3 +36,16 @@ countries = {
         "landmarks": ["Blue Lagoon", "Hallgrímskirkja", "Gullfoss Waterfall"]
     }
 }
+
+countries.update({
+    "mexico": {
+        "capital": "Mexico City", "coordinates": (19.4326, -99.1332),
+        "region": "North America",
+        "landmarks": ["Chichen Itza", "Chapultepec Castle", "Teotihuacan"],
+    },
+    "japan": {
+        "capital": "Tokyo", "coordinates": (35.6762, 139.6503),
+        "region": "East Asia",
+        "landmarks": ["Mount Fuji", "Tokyo Tower", "Fushimi Inari Shrine"],
+    },
+})
