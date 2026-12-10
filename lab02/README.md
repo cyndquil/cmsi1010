@@ -1,7 +1,12 @@
-# Lab 02: Command Center
+# Lab 2: Command Center
 
-In this lab, we arranged many files and folders. See the `world` folder
-and its subfolders for the many files and folders we arranged.
+I practiced arranging folders and images with terminal commands.
 
-I added Argentina and Chile under South America and Canada and the Dominican Republic
-under North America, with an image for each country.
+## Completed Challenges
+
+1. Added extra country folders and images: Argentina, Chile, Canada, and the Dominican Republic.
+2. Practiced renaming a temporary file with `mv`.
+3. Practiced removing that temporary file with `rm`.
+
+The temporary practice file was removed after the exercise. The country images
+remain in the world folder.
