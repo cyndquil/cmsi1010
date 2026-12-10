@@ -31,6 +31,16 @@ class Person:
             or self.is_parent_of(other.dad)
         )
 
+    def known_grandparents(self):
+        """Return a list of zero to four known grandparent objects."""
+        grandparents = []
+        for parent in (self.mom, self.dad):
+            if parent is not None:
+                for grandparent in (parent.mom, parent.dad):
+                    if grandparent is not None and grandparent not in grandparents:
+                        grandparents.append(grandparent)
+        return grandparents
+
     def life_span_text(self):
         """Return this person's birth and death years."""
         return f"{self.born or '?'}-{self.died or '?'}"
