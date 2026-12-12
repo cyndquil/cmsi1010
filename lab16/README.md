@@ -1,24 +1,26 @@
 # Lab 16: Pod Racing
 
-I used a dataclass and velocity functions to simulate four racing pods.
-The program estimates each pod's position over time.
+I simulated seven pods using velocity functions and a dataclass.
 
-## Final Challenge: Other Visualizations
+## Completed Challenges
 
-I explored the Matplotlib gallery and made a rainbow-themed dashboard:
+1. Added Sunshine Sprint, Comeback Kid, and Gentle Cruise with different velocity functions.
+2. Built a Pygame race animation.
+3. Added pause/resume and restart controls.
+4. Added a leaderboard based on each pod's position.
+5. Created position, velocity, and final-ranking charts in a rainbow dashboard.
 
-- Position lines show who is ahead and when the lead changes.
-- Velocity lines show acceleration, stopping, and backward movement.
-- A horizontal bar chart ranks the pods at the end of the simulation.
+Run `python pod_racing.py` for the charts and saved race_dashboard.png.
+Run `python pygame_race.py` for the animation.
+Space pauses/resumes, R restarts, and Escape quits. Playback is eight times real time.
 
-The bar chart is easiest for comparing final standings. The position graph
-is better for following the whole race, and the velocity graph helps explain
-why the lines change. Negative velocity moves a pod backward, so position
-means net distance from the start, not total path length.
+Position lines show how the race changes. The velocity plot explains speed
+changes and backward movement. The bar chart is clearest for final standings.
+Position is net distance from the start, not total path length.
 
-Run `python pod_racing.py`. It opens the dashboard and saves race_dashboard.png.
-The original plot_trajectories and print_trajectories functions are also available.
+I also updated the simulation to accept fractional time steps and finish
+exactly at the requested time.
 
-References:
+Chart references:
 - https://matplotlib.org/stable/gallery/index.html
 - https://matplotlib.org/stable/gallery/lines_bars_and_markers/barh.html

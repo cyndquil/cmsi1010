@@ -1,3 +1,4 @@
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from textwrap import fill
@@ -12,15 +13,17 @@ class Pod:
     velocity_at: Callable[[float], float]
 
     def trajectory(self, total_time, dt):
+        if not math.isfinite(total_time) or total_time < 0:
+            raise ValueError("Total time must be finite and nonnegative")
+        if not math.isfinite(dt) or dt <= 0:
+            raise ValueError("Time step must be finite and positive")
         distance = 0
         points = [(0, 0)]
-
-        for t in range(0, total_time, dt):
-            v_t = self.velocity_at(t)
-            v_t_plus_dt = self.velocity_at(t + dt)
-            distance += ((v_t + v_t_plus_dt) / 2) * dt
-            points.append((t + dt, distance))
-
+        for step in range(math.ceil(total_time / dt)):
+            t = step * dt
+            end = min((step + 1) * dt, total_time)
+            distance += (self.velocity_at(t) + self.velocity_at(end)) / 2 * (end - t)
+            points.append((end, distance))
         return points
 
 
@@ -29,6 +32,9 @@ racers = [
     Pod("Slow Starter", lambda t: 0 if t < 30 else min(25, (t - 30) / 2)),
     Pod("To Infinity and Beyond", lambda t: t * 0.75),
     Pod("Jerky", lambda t: 15 if (t // 10) % 2 == 0 else -5),
+    Pod("Sunshine Sprint", lambda t: min(30, 2 * t)),
+    Pod("Comeback Kid", lambda t: -4 if t < 20 else min(35, (t - 20) * 1.5)),
+    Pod("Gentle Cruise", lambda t: 8 + 4 * math.sin(t / 6)),
 ]
 
 
@@ -44,7 +50,7 @@ def plot_trajectories(pods, total_time, dt):
     plt.figure(figsize=(10, 6), facecolor="#fff8fc")
     plt.gca().set_facecolor("#ffffff")
 
-    colors = ["#ed3c67", "#f39b16", "#20a879", "#7155d9", "#168fe0", "#d950be"]
+    colors = ["#ed3c67", "#f39b16", "#d9af00", "#20a879", "#168fe0", "#7155d9", "#d950be"]
 
     for index, pod in enumerate(pods):
         times, distances = zip(*pod.trajectory(total_time, dt))
@@ -68,7 +74,7 @@ def plot_race_dashboard(pods, total_time, dt, show=True, save_path=None):
     """Compare race progress, velocity, and final standings in one figure."""
     if not pods:
         raise ValueError("Include at least one pod")
-    colors = ["#ed3c67", "#f39b16", "#20a879", "#7155d9", "#168fe0", "#d950be"]
+    colors = ["#ed3c67", "#f39b16", "#d9af00", "#20a879", "#168fe0", "#7155d9", "#d950be"]
     line_styles = ["-", "--", "-.", ":"]
     fig = plt.figure(figsize=(14, 8), facecolor="#fff8fc", layout="constrained")
     grid = fig.add_gridspec(2, 2, width_ratios=[1.4, 1.2])
