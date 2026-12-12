@@ -12,11 +12,13 @@ Move the mouse to escape eight foxes with different sizes, colors, and speeds.
 - R: restart
 - Escape: quit
 
-## Challenges
+## Completed Challenges
 
-I added eight random foxes that slowly get faster.
-The green safe zone keeps foxes out and closes 30 seconds after first entry.
-The bunny has health and can collect temporary health pickups.
-I changed the setting to a bunny escaping foxes in a flower meadow.
+1. Added eight enemies with random starting positions and speeds.
+2. Gave the enemies different sizes and colors.
+3. Made enemy speeds increase slowly, with a speed cap.
+4. Added a safe zone that expires 30 seconds after first entry.
+5. Added health, collision damage, and temporary health pickups.
+6. Changed the setting to a bunny escaping foxes in a flower meadow.
 
 Run `python ktah.py`.
