@@ -37,14 +37,14 @@ class Circle:
 
 
 class Song:
-    def __init__ (self, title, artists, duration):
+    def __init__(self, title, artist, duration):
         self. title = title
-        self. artists = artists
+        self.artist = artist
         self. duration = duration
     
     def __str__(self):
         duration_text = str(self.duration)
-        return self.title + " by " + self.artists + " (" + duration_text + "s)"
+        return self.title + " by " + self.artist + " (" + duration_text + "s)"
     def play( self):
         print( "Playing " + str(self))    
 
